@@ -27,7 +27,7 @@
 :root {
   --sage: #9FBAB0; --sage-text: #3A6F62;
   --coral: #E8845C; --coral-text: #A54E2B;
-  --black: #191918; --dark: #2D2D2A; --body: #55524E; --muted: #736F6B;
+  --black: #191918; --dark: #2D2D2A; --body: #55524E; --muted: #6F6B67;
   --border: #E8E5E0; --bg-alt: #F5F3EF; --bg-warm: #FAF9F7; --white: #FFFFFF;
   --footer-bg: #191918; --footer-text: #E8E5E0; --footer-muted: #9A958F;
   --font: 'DM Sans', -apple-system, 'Segoe UI', system-ui, sans-serif;
@@ -41,9 +41,9 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; border: none; background: none; }
 
 /* Marquee */
-.marquee { background: #ED835B; color: var(--white); overflow: hidden; padding: 8px 0; white-space: nowrap; }
+.marquee { background: #ED835B; color: var(--black); overflow: hidden; padding: 8px 0; white-space: nowrap; }
 .marquee__track { display: inline-flex; gap: 48px; animation: marquee 30s linear infinite; }
-.marquee__item { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; display: inline-flex; align-items: center; gap: 48px; }
+.marquee__item { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 48px; }
 .marquee__item::after { content: '✦'; font-size: 8px; opacity: 0.4; }
 @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
@@ -228,12 +228,22 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 .stone-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; background: var(--bg-alt); border-radius: 100px; }
 .stone-dot { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; }
 .stone-name { font-size: 13px; font-weight: 400; color: var(--body); }
+
+/* Dostępność: fokus, ograniczony ruch */
+:focus-visible { outline: 3px solid #A54E2B; outline-offset: 3px; }
+.hero :focus-visible, footer :focus-visible { outline-color: #FFFFFF; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee__track { animation: none; }
+  [data-anim], .hero [data-anim], .page-hero [data-anim] { opacity: 1; transform: none; transition: none; }
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"maystone™","description":"Ręcznie robiona biżuteria z kamieni naturalnych. Każdy element tworzony indywidualnie z intencją.","url":"https://maystone.pl","telephone":"+48513849144","email":"czesc@maystone.pl","address":{"@type":"PostalAddress","addressLocality":"Gdynia","addressCountry":"PL"},"priceRange":"109-199 zł","image":"https://maystone.pl/Product_2_Image_1.jpg","sameAs":["https://www.instagram.com/may_stone_/","https://www.facebook.com/maystone.pl/","https://www.tiktok.com/@may_stone_"]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Product","name":"Siła","description":"Surowy, minimalistyczny naszyjnik z kamieni dla niego — tygrysie oko, onyks i hematyt.","image":"https://maystone.pl/Product_2_Image_1.jpg","brand":{"@type":"Brand","name":"maystone™"},"offers":{"@type":"Offer","price":"129","priceCurrency":"PLN","availability":"https://schema.org/InStock","url":"https://maystone.pl/produkt-sila.html"}}
+{"@context":"https://schema.org","@type":"Product","name":"Siła","description":"Surowy, minimalistyczny naszyjnik z kamieni dla niego — tygrysie oko, onyks i hematyt.","brand":{"@type":"Brand","name":"maystone™"},"offers":{"@type":"Offer","price":"129","priceCurrency":"PLN","availability":"https://schema.org/InStock","url":"https://maystone.pl/produkt-sila.html"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://maystone.pl/"},{"@type":"ListItem","position":2,"name":"Kolekcja","item":"https://maystone.pl/katalog.html"},{"@type":"ListItem","position":3,"name":"Siła","item":"https://maystone.pl/produkt-sila.html"}]}
@@ -272,6 +282,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   <a href="journal.html">Journal</a>
   <a href="kontakt.html">Kontakt</a>
 </nav>
+<main>
 <section class="product-page">
   <div class="wrap">
     <a href="katalog.html" class="product-back" data-anim>← Wróć do kolekcji</a>
@@ -292,7 +303,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
         <div class="product-order-form" data-anim data-anim-delay="4">
           <h3 class="product-order-form__title">Szybkie zapytanie</h3>
           <p class="product-order-form__desc">Zostaw email — odpowiemy z detalami i ceną dla tego wzoru.</p>
-          <form class="form-grid" id="product-form">
+          <form class="form-grid" id="product-form" action="https://formspree.io/f/meerqdbn" method="POST">
             <div class="form-field"><label for="q-name">Imię</label><input type="text" id="q-name" name="name" placeholder="Anna" required></div>
             <div class="form-field"><label for="q-email">Email</label><input type="email" id="q-email" name="email" placeholder="anna@email.pl" required></div>
             <div class="form-field form-field--full"><label for="q-msg">Wiadomość (opcjonalnie)</label><textarea id="q-msg" name="message" rows="2" placeholder="Np. chcę ten wzór ale z kwarcem różowym..."></textarea></div>
@@ -310,7 +321,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
     <div class="products-grid">
       <a href="produkt-przytulnosc.html" class="product-card" data-anim data-anim-delay="1" data-category="naszyjniki">
         <div class="product-card__img">
-          <img src="Product_5_Image_1.jpg" alt="Przytulność" loading="lazy">
+          <img src="img/product_5_image_1-800.webp" srcset="img/product_5_image_1-480.webp 480w, img/product_5_image_1-800.webp 800w, img/product_5_image_1-1280.webp 1280w" sizes="(min-width: 640px) 33vw, 50vw" alt="Przytulność" loading="lazy">
           <span class="product-card__tag">Naszyjnik</span>
         </div>
         <div class="product-card__body">
@@ -320,7 +331,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
       </a>
       <a href="produkt-radosc.html" class="product-card" data-anim data-anim-delay="2" data-category="naszyjniki">
         <div class="product-card__img">
-          <img src="Product_6_Image_1.jpg" alt="Radość" loading="lazy">
+          <img src="img/product_6_image_1-800.webp" srcset="img/product_6_image_1-480.webp 480w, img/product_6_image_1-800.webp 800w, img/product_6_image_1-1280.webp 1280w" sizes="(min-width: 640px) 33vw, 50vw" alt="Radość" loading="lazy">
           <span class="product-card__tag">Naszyjnik</span>
         </div>
         <div class="product-card__body">
@@ -330,7 +341,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
       </a>
       <a href="produkt-aurora.html" class="product-card" data-anim data-anim-delay="3" data-category="bransoletki">
         <div class="product-card__img">
-          <img src="product_7_image_1.jpg" alt="Aurora" loading="lazy">
+          <img src="img/product_7_image_1-800.webp" srcset="img/product_7_image_1-480.webp 480w, img/product_7_image_1-800.webp 800w, img/product_7_image_1-1280.webp 1280w" sizes="(min-width: 640px) 33vw, 50vw" alt="Aurora" loading="lazy">
           <span class="product-card__tag">Bransoletka</span>
         </div>
         <div class="product-card__body">
@@ -341,6 +352,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   </div>
 </section>
 
+</main>
 <footer class="footer">
   <div class="wrap">
     <div class="footer__top">
@@ -364,7 +376,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
         </div>
         <div class="footer__col">
           <p class="footer__col-title">Prawne</p>
-          <a href="polityka-prywatnosci.html">Regulamin</a>
+          
           <a href="polityka-prywatnosci.html">Polityka prywatności</a>
           <a href="wysylka-i-zwroty.html">Wysyłka i zwroty</a>
         </div>
@@ -389,10 +401,9 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
     btn.textContent = 'Wysyłanie...';
     btn.disabled = true;
     var data = new FormData(form);
-    data.append('produkt', "
-");
-    data.append('_subject', "Zapytanie: 
-");
+    var produkt = document.querySelector('.product-details__name').textContent.trim();
+    data.append('produkt', produkt);
+    data.append('_subject', 'Zapytanie: ' + produkt);
     fetch("https://formspree.io/f/meerqdbn", {
       method: 'POST',
       body: data,

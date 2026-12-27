@@ -27,7 +27,7 @@
 :root {
   --sage: #9FBAB0; --sage-text: #3A6F62;
   --coral: #E8845C; --coral-text: #A54E2B;
-  --black: #191918; --dark: #2D2D2A; --body: #55524E; --muted: #736F6B;
+  --black: #191918; --dark: #2D2D2A; --body: #55524E; --muted: #6F6B67;
   --border: #E8E5E0; --bg-alt: #F5F3EF; --bg-warm: #FAF9F7; --white: #FFFFFF;
   --footer-bg: #191918; --footer-text: #E8E5E0; --footer-muted: #9A958F;
   --font: 'DM Sans', -apple-system, 'Segoe UI', system-ui, sans-serif;
@@ -41,9 +41,9 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; border: none; background: none; }
 
 /* Marquee */
-.marquee { background: #ED835B; color: var(--white); overflow: hidden; padding: 8px 0; white-space: nowrap; }
+.marquee { background: #ED835B; color: var(--black); overflow: hidden; padding: 8px 0; white-space: nowrap; }
 .marquee__track { display: inline-flex; gap: 48px; animation: marquee 30s linear infinite; }
-.marquee__item { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; display: inline-flex; align-items: center; gap: 48px; }
+.marquee__item { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 48px; }
 .marquee__item::after { content: '✦'; font-size: 8px; opacity: 0.4; }
 @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
@@ -233,12 +233,22 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 .product-gallery__thumb { flex: 1; border-radius: 12px; overflow: hidden; cursor: pointer; border: 2px solid transparent; transition: border-color 0.3s var(--ease); }
 .product-gallery__thumb.is-active { border-color: var(--black); }
 .product-gallery__thumb img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+
+/* Dostępność: fokus, ograniczony ruch */
+:focus-visible { outline: 3px solid #A54E2B; outline-offset: 3px; }
+.hero :focus-visible, footer :focus-visible { outline-color: #FFFFFF; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee__track { animation: none; }
+  [data-anim], .hero [data-anim], .page-hero [data-anim] { opacity: 1; transform: none; transition: none; }
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"maystone™","description":"Ręcznie robiona biżuteria z kamieni naturalnych. Każdy element tworzony indywidualnie z intencją.","url":"https://maystone.pl","telephone":"+48513849144","email":"czesc@maystone.pl","address":{"@type":"PostalAddress","addressLocality":"Gdynia","addressCountry":"PL"},"priceRange":"109-199 zł","image":"https://maystone.pl/Product_2_Image_1.jpg","sameAs":["https://www.instagram.com/may_stone_/","https://www.facebook.com/maystone.pl/","https://www.tiktok.com/@may_stone_"]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Product","name":"Lumen Solitaire","description":"Minimalistyczna bransoletka z kwarcu różowego i jadeitu.","image":"https://maystone.pl/Product_3_Image_1.jpg","brand":{"@type":"Brand","name":"maystone™"},"offers":{"@type":"Offer","price":"109","priceCurrency":"PLN","availability":"https://schema.org/InStock","url":"https://maystone.pl/produkt-lumen-solitaire.html"}}
+{"@context":"https://schema.org","@type":"Product","name":"Lumen Solitaire","description":"Minimalistyczna bransoletka z kwarcu różowego i jadeitu.","image":"https://maystone.pl/Product_3_Image_1.jpg","brand":{"@type":"Brand","name":"maystone™"},"offers":{"@type":"Offer","price":"189","priceCurrency":"PLN","availability":"https://schema.org/InStock","url":"https://maystone.pl/produkt-lumen-solitaire.html"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://maystone.pl/"},{"@type":"ListItem","position":2,"name":"Kolekcja","item":"https://maystone.pl/katalog.html"},{"@type":"ListItem","position":3,"name":"Lumen Solitaire","item":"https://maystone.pl/produkt-lumen-solitaire.html"}]}
@@ -277,16 +287,17 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   <a href="journal.html">Journal</a>
   <a href="kontakt.html">Kontakt</a>
 </nav>
+<main>
 <section class="product-page">
   <div class="wrap">
     <a href="katalog.html" class="product-back" data-anim>← Wróć do kolekcji</a>
     <div class="product-layout">
       <div class="product-gallery" data-anim="img-reveal">
-        <img class="product-gallery__main" src="Product_3_Image_1.jpg" alt="Lumen Solitaire">
+        <img class="product-gallery__main" src="img/product_3_image_1-800.webp" srcset="img/product_3_image_1-480.webp 480w, img/product_3_image_1-800.webp 800w, img/product_3_image_1-1280.webp 1280w" sizes="(min-width: 640px) 50vw, 100vw" alt="Lumen Solitaire">
         <div class="product-gallery__thumbs">
-          <div class="product-gallery__thumb is-active"><img src="Product_3_Image_1.jpg" data-full="Product_3_Image_1.jpg" alt="Widok 1"></div>
-          <div class="product-gallery__thumb"><img src="Product_3_Image_2.jpg" data-full="Product_3_Image_2.jpg" alt="Widok 2"></div>
-          <div class="product-gallery__thumb"><img src="Product_3_Image_3.jpg" data-full="Product_3_Image_3.jpg" alt="Widok 3"></div>
+          <button type="button" class="product-gallery__thumb is-active" aria-pressed="true"><img src="img/product_3_image_1-800.webp" srcset="img/product_3_image_1-480.webp 480w, img/product_3_image_1-800.webp 800w, img/product_3_image_1-1280.webp 1280w" sizes="200px" data-full="img/product_3_image_1-1280.webp" alt="Widok 1"></button>
+          <button type="button" class="product-gallery__thumb" aria-pressed="false"><img src="img/product_3_image_2-800.webp" srcset="img/product_3_image_2-480.webp 480w, img/product_3_image_2-800.webp 800w, img/product_3_image_2-1280.webp 1280w" sizes="200px" data-full="img/product_3_image_2-1280.webp" alt="Widok 2"></button>
+          <button type="button" class="product-gallery__thumb" aria-pressed="false"><img src="img/product_3_image_3-800.webp" srcset="img/product_3_image_3-480.webp 480w, img/product_3_image_3-800.webp 800w, img/product_3_image_3-1280.webp 1280w" sizes="200px" data-full="img/product_3_image_3-1280.webp" alt="Widok 3"></button>
         </div>
       </div>
       <div class="product-details">
@@ -302,7 +313,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
         <div class="product-order-form" data-anim data-anim-delay="4">
           <h3 class="product-order-form__title">Szybkie zapytanie</h3>
           <p class="product-order-form__desc">Zostaw email — odpowiemy z detalami i ceną dla tego wzoru.</p>
-          <form class="form-grid" id="product-form">
+          <form class="form-grid" id="product-form" action="https://formspree.io/f/meerqdbn" method="POST">
             <div class="form-field"><label for="q-name">Imię</label><input type="text" id="q-name" name="name" placeholder="Anna" required></div>
             <div class="form-field"><label for="q-email">Email</label><input type="email" id="q-email" name="email" placeholder="anna@email.pl" required></div>
             <div class="form-field form-field--full"><label for="q-msg">Wiadomość (opcjonalnie)</label><textarea id="q-msg" name="message" rows="2" placeholder="Np. chcę ten wzór ale z kwarcem różowym..."></textarea></div>
@@ -320,7 +331,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
     <div class="products-grid">
       <a href="produkt-przytulnosc.html" class="product-card" data-anim data-anim-delay="1" data-category="naszyjniki">
         <div class="product-card__img">
-          <img src="Product_5_Image_1.jpg" alt="Przytulność" loading="lazy">
+          <img src="img/product_5_image_1-800.webp" srcset="img/product_5_image_1-480.webp 480w, img/product_5_image_1-800.webp 800w, img/product_5_image_1-1280.webp 1280w" sizes="(min-width: 640px) 33vw, 50vw" alt="Przytulność" loading="lazy">
           <span class="product-card__tag">Naszyjnik</span>
         </div>
         <div class="product-card__body">
@@ -330,7 +341,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
       </a>
       <a href="produkt-radosc.html" class="product-card" data-anim data-anim-delay="2" data-category="naszyjniki">
         <div class="product-card__img">
-          <img src="Product_6_Image_1.jpg" alt="Radość" loading="lazy">
+          <img src="img/product_6_image_1-800.webp" srcset="img/product_6_image_1-480.webp 480w, img/product_6_image_1-800.webp 800w, img/product_6_image_1-1280.webp 1280w" sizes="(min-width: 640px) 33vw, 50vw" alt="Radość" loading="lazy">
           <span class="product-card__tag">Naszyjnik</span>
         </div>
         <div class="product-card__body">
@@ -340,7 +351,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
       </a>
       <a href="produkt-aurora.html" class="product-card" data-anim data-anim-delay="3" data-category="bransoletki">
         <div class="product-card__img">
-          <img src="product_7_image_1.jpg" alt="Aurora" loading="lazy">
+          <img src="img/product_7_image_1-800.webp" srcset="img/product_7_image_1-480.webp 480w, img/product_7_image_1-800.webp 800w, img/product_7_image_1-1280.webp 1280w" sizes="(min-width: 640px) 33vw, 50vw" alt="Aurora" loading="lazy">
           <span class="product-card__tag">Bransoletka</span>
         </div>
         <div class="product-card__body">
@@ -351,6 +362,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   </div>
 </section>
 
+</main>
 <footer class="footer">
   <div class="wrap">
     <div class="footer__top">
@@ -374,7 +386,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
         </div>
         <div class="footer__col">
           <p class="footer__col-title">Prawne</p>
-          <a href="polityka-prywatnosci.html">Regulamin</a>
+          
           <a href="polityka-prywatnosci.html">Polityka prywatności</a>
           <a href="wysylka-i-zwroty.html">Wysyłka i zwroty</a>
         </div>
@@ -387,7 +399,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
       </div>
     </div>
   </div>
-</footer><script>(function(){var b=document.querySelector(".hamburger"),n=document.getElementById("mobile-nav"),c=document.querySelector(".mobile-nav__close");function close(){b.setAttribute("aria-expanded","false");n.classList.remove("is-open");document.body.style.overflow=""}if(b&&n){b.onclick=function(){var o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",!o);n.classList.toggle("is-open",!o);document.body.style.overflow=o?"":"hidden"};if(c)c.onclick=close;n.querySelectorAll("a").forEach(function(a){a.onclick=close})}})()</script><script>(function(){var m=document.querySelector(".product-gallery__main");if(!m)return;document.querySelectorAll(".product-gallery__thumb").forEach(function(t){t.onclick=function(){document.querySelectorAll(".product-gallery__thumb").forEach(function(x){x.classList.remove("is-active")});t.classList.add("is-active");m.src=t.querySelector("img").getAttribute("data-full")}})})()</script><script>(function(){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("is-visible")})},{threshold:0.08,rootMargin:"0px 0px -40px 0px"});document.querySelectorAll("[data-anim]").forEach(function(el){o.observe(el)});setTimeout(function(){document.querySelectorAll(".hero [data-anim], .page-hero [data-anim]").forEach(function(el){el.classList.add("is-visible")})},100)})()</script>
+</footer><script>(function(){var b=document.querySelector(".hamburger"),n=document.getElementById("mobile-nav"),c=document.querySelector(".mobile-nav__close");function close(){b.setAttribute("aria-expanded","false");n.classList.remove("is-open");document.body.style.overflow=""}if(b&&n){b.onclick=function(){var o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",!o);n.classList.toggle("is-open",!o);document.body.style.overflow=o?"":"hidden"};if(c)c.onclick=close;n.querySelectorAll("a").forEach(function(a){a.onclick=close})}})()</script><script>(function(){var m=document.querySelector(".product-gallery__main");if(!m)return;document.querySelectorAll(".product-gallery__thumb").forEach(function(t){t.onclick=function(){document.querySelectorAll(".product-gallery__thumb").forEach(function(x){x.classList.remove("is-active");x.setAttribute("aria-pressed","false")});t.classList.add("is-active");t.setAttribute("aria-pressed","true");var i=t.querySelector("img");m.srcset=i.srcset;m.src=i.getAttribute("data-full")}})})()</script><script>(function(){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("is-visible")})},{threshold:0.08,rootMargin:"0px 0px -40px 0px"});document.querySelectorAll("[data-anim]").forEach(function(el){o.observe(el)});setTimeout(function(){document.querySelectorAll(".hero [data-anim], .page-hero [data-anim]").forEach(function(el){el.classList.add("is-visible")})},100)})()</script>
 
 <script>
 (function(){
@@ -399,10 +411,9 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
     btn.textContent = 'Wysyłanie...';
     btn.disabled = true;
     var data = new FormData(form);
-    data.append('produkt', "
-");
-    data.append('_subject', "Zapytanie: 
-");
+    var produkt = document.querySelector('.product-details__name').textContent.trim();
+    data.append('produkt', produkt);
+    data.append('_subject', 'Zapytanie: ' + produkt);
     fetch("https://formspree.io/f/meerqdbn", {
       method: 'POST',
       body: data,

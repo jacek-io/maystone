@@ -16,7 +16,7 @@
 :root {
   --sage: #9FBAB0; --sage-text: #3A6F62;
   --coral: #E8845C; --coral-text: #A54E2B;
-  --black: #191918; --dark: #2D2D2A; --body: #55524E; --muted: #736F6B;
+  --black: #191918; --dark: #2D2D2A; --body: #55524E; --muted: #6F6B67;
   --border: #E8E5E0; --bg-alt: #F5F3EF; --bg-warm: #FAF9F7; --white: #FFFFFF;
   --footer-bg: #191918; --footer-text: #E8E5E0; --footer-muted: #9A958F;
   --font: 'DM Sans', -apple-system, 'Segoe UI', system-ui, sans-serif;
@@ -29,9 +29,9 @@ img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; border: none; background: none; }
 
-.marquee { background: #ED835B; color: var(--white); overflow: hidden; padding: 8px 0; white-space: nowrap; }
+.marquee { background: #ED835B; color: var(--black); overflow: hidden; padding: 8px 0; white-space: nowrap; }
 .marquee__track { display: inline-flex; gap: 48px; animation: marquee 30s linear infinite; }
-.marquee__item { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; display: inline-flex; align-items: center; gap: 48px; }
+.marquee__item { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 48px; }
 .marquee__item::after { content: '\2726'; font-size: 8px; opacity: 0.4; }
 @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
@@ -93,6 +93,16 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   .footer__bottom { flex-direction: row; justify-content: space-between; }
 }
 @media (min-width: 1200px) { :root { --gutter: 64px; } }
+
+/* Dostępność: fokus, ograniczony ruch */
+:focus-visible { outline: 3px solid #A54E2B; outline-offset: 3px; }
+.hero :focus-visible, footer :focus-visible { outline-color: #FFFFFF; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee__track { animation: none; }
+  [data-anim], .hero [data-anim], .page-hero [data-anim] { opacity: 1; transform: none; transition: none; }
+}
 </style>
 </head>
 <body>
@@ -129,9 +139,10 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   <a href="kontakt.html">Kontakt</a>
 </nav>
 
+<main>
 <section class="error-section">
   <div class="wrap">
-    <p class="error-section__code">404</p>
+    <p class="error-section__code" aria-hidden="true">404</p>
     <h1 class="error-section__title">Strona nie została znaleziona</h1>
     <p class="error-section__desc">Przepraszamy, ale strona, której szukasz, nie istnieje lub została przeniesiona. Sprawdź adres lub wróć na stronę główną.</p>
     <div class="error-section__actions">
@@ -141,6 +152,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   </div>
 </section>
 
+</main>
 <footer class="footer">
   <div class="wrap">
     <div class="footer__top">
@@ -164,7 +176,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
         </div>
         <div class="footer__col">
           <p class="footer__col-title">Prawne</p>
-          <a href="polityka-prywatnosci.html">Regulamin</a>
+          
           <a href="polityka-prywatnosci.html">Polityka prywatności</a>
           <a href="wysylka-i-zwroty.html">Wysyłka i zwroty</a>
         </div>

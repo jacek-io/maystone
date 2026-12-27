@@ -27,7 +27,7 @@
 :root {
   --sage: #9FBAB0; --sage-text: #3A6F62;
   --coral: #E8845C; --coral-text: #A54E2B;
-  --black: #191918; --dark: #2D2D2A; --body: #55524E; --muted: #736F6B;
+  --black: #191918; --dark: #2D2D2A; --body: #55524E; --muted: #6F6B67;
   --border: #E8E5E0; --bg-alt: #F5F3EF; --bg-warm: #FAF9F7; --white: #FFFFFF;
   --footer-bg: #191918; --footer-text: #E8E5E0; --footer-muted: #9A958F;
   --font: 'DM Sans', -apple-system, 'Segoe UI', system-ui, sans-serif;
@@ -41,9 +41,9 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; border: none; background: none; }
 
 /* Marquee */
-.marquee { background: #ED835B; color: var(--white); overflow: hidden; padding: 8px 0; white-space: nowrap; }
+.marquee { background: #ED835B; color: var(--black); overflow: hidden; padding: 8px 0; white-space: nowrap; }
 .marquee__track { display: inline-flex; gap: 48px; animation: marquee 30s linear infinite; }
-.marquee__item { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; display: inline-flex; align-items: center; gap: 48px; }
+.marquee__item { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 48px; }
 .marquee__item::after { content: '✦'; font-size: 8px; opacity: 0.4; }
 @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
@@ -222,6 +222,16 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 /* Image reveal */
 [data-anim="img-reveal"] { opacity: 0; transform: scale(1.04); transition: opacity 1s cubic-bezier(0.23,1,0.32,1), transform 1.2s cubic-bezier(0.23,1,0.32,1); }
 [data-anim="img-reveal"].is-visible { opacity: 1; transform: scale(1); }
+
+/* Dostępność: fokus, ograniczony ruch */
+:focus-visible { outline: 3px solid #A54E2B; outline-offset: 3px; }
+.hero :focus-visible, footer :focus-visible { outline-color: #FFFFFF; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee__track { animation: none; }
+  [data-anim], .hero [data-anim], .page-hero [data-anim] { opacity: 1; transform: none; transition: none; }
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"maystone™","description":"Ręcznie robiona biżuteria z kamieni naturalnych. Każdy element tworzony indywidualnie z intencją.","url":"https://maystone.pl","telephone":"+48513849144","email":"czesc@maystone.pl","address":{"@type":"PostalAddress","addressLocality":"Gdynia","addressCountry":"PL"},"priceRange":"109-199 zł","image":"https://maystone.pl/Product_2_Image_1.jpg","sameAs":["https://www.instagram.com/may_stone_/","https://www.facebook.com/maystone.pl/","https://www.tiktok.com/@may_stone_"]}
@@ -267,6 +277,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   <a href="kontakt.html">Kontakt</a>
 </nav>
 
+<main>
 <section class="page-hero" style="background: var(--bg-alt);">
   <div class="wrap">
     <a href="journal.html" class="product-back" data-anim>← Wróć do journala</a>
@@ -279,7 +290,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 <section class="section">
   <div class="wrap" style="max-width:800px;">
     <article data-anim>
-      <img src="maystone_maya_kaminsky.jpg" alt="Jak dbać o biżuterię z kamieni naturalnych" style="width:100%;border-radius:16px;margin-bottom:40px;" loading="lazy">
+      <img src="img/maystone_maya_kaminsky-800.webp" srcset="img/maystone_maya_kaminsky-480.webp 480w, img/maystone_maya_kaminsky-800.webp 800w, img/maystone_maya_kaminsky-1280.webp 1280w" sizes="(min-width: 640px) 50vw, 100vw" alt="Jak dbać o biżuterię z kamieni naturalnych" style="width:100%;border-radius:16px;margin-bottom:40px;" loading="lazy">
 
 
       <p style="font-size:16px;font-weight:300;color:var(--body);line-height:1.8;margin-bottom:24px;">Kamienie naturalne to żywy materiał — każdy z nich ma swoją strukturę, twardość i wrażliwość. Dlatego biżuteria z kamieni wymaga nieco innej uwagi niż zwykła biżuteria srebrna czy złota.</p>
@@ -309,6 +320,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
     </article>
   </div>
 </section>
+</main>
 <footer class="footer">
   <div class="wrap">
     <div class="footer__top">
@@ -332,7 +344,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
         </div>
         <div class="footer__col">
           <p class="footer__col-title">Prawne</p>
-          <a href="polityka-prywatnosci.html">Regulamin</a>
+          
           <a href="polityka-prywatnosci.html">Polityka prywatności</a>
           <a href="wysylka-i-zwroty.html">Wysyłka i zwroty</a>
         </div>

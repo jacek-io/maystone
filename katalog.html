@@ -27,7 +27,7 @@
 :root {
   --sage: #9FBAB0; --sage-text: #3A6F62;
   --coral: #E8845C; --coral-text: #A54E2B;
-  --black: #191918; --dark: #2D2D2A; --body: #55524E; --muted: #736F6B;
+  --black: #191918; --dark: #2D2D2A; --body: #55524E; --muted: #6F6B67;
   --border: #E8E5E0; --bg-alt: #F5F3EF; --bg-warm: #FAF9F7; --white: #FFFFFF;
   --footer-bg: #191918; --footer-text: #E8E5E0; --footer-muted: #9A958F;
   --font: 'DM Sans', -apple-system, 'Segoe UI', system-ui, sans-serif;
@@ -41,9 +41,9 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; border: none; background: none; }
 
 /* Marquee */
-.marquee { background: #ED835B; color: var(--white); overflow: hidden; padding: 8px 0; white-space: nowrap; }
+.marquee { background: #ED835B; color: var(--black); overflow: hidden; padding: 8px 0; white-space: nowrap; }
 .marquee__track { display: inline-flex; gap: 48px; animation: marquee 30s linear infinite; }
-.marquee__item { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; display: inline-flex; align-items: center; gap: 48px; }
+.marquee__item { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 48px; }
 .marquee__item::after { content: '✦'; font-size: 8px; opacity: 0.4; }
 @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
@@ -201,6 +201,16 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 /* Image reveal */
 [data-anim="img-reveal"] { opacity: 0; transform: scale(1.04); transition: opacity 1s cubic-bezier(0.23,1,0.32,1), transform 1.2s cubic-bezier(0.23,1,0.32,1); }
 [data-anim="img-reveal"].is-visible { opacity: 1; transform: scale(1); }
+
+/* Dostępność: fokus, ograniczony ruch */
+:focus-visible { outline: 3px solid #A54E2B; outline-offset: 3px; }
+.hero :focus-visible, footer :focus-visible { outline-color: #FFFFFF; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee__track { animation: none; }
+  [data-anim], .hero [data-anim], .page-hero [data-anim] { opacity: 1; transform: none; transition: none; }
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"maystone™","description":"Ręcznie robiona biżuteria z kamieni naturalnych. Każdy element tworzony indywidualnie z intencją.","url":"https://maystone.pl","telephone":"+48513849144","email":"czesc@maystone.pl","address":{"@type":"PostalAddress","addressLocality":"Gdynia","addressCountry":"PL"},"priceRange":"109-199 zł","image":"https://maystone.pl/Product_2_Image_1.jpg","sameAs":["https://www.instagram.com/may_stone_/","https://www.facebook.com/maystone.pl/","https://www.tiktok.com/@may_stone_"]}
@@ -242,6 +252,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   <a href="journal.html">Journal</a>
   <a href="kontakt.html">Kontakt</a>
 </nav>
+<main>
 <section class="page-hero" style="background: var(--bg-alt);">
   <div class="wrap">
     <p class="eyebrow page-hero__eyebrow" data-anim>Kolekcja</p>
@@ -252,8 +263,8 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 
 <section class="katalog-section">
   <div class="wrap">
-    <div class="filter-tabs" id="filter-tabs" data-anim role="tablist">
-      <button class="filter-tab is-active" data-filter="all">Wszystko <span class="filter-tab__count">9</span></button>
+    <div class="filter-tabs" id="filter-tabs" data-anim role="group" aria-label="Filtruj kolekcję">
+      <button class="filter-tab is-active" aria-pressed="true" data-filter="all">Wszystko <span class="filter-tab__count">9</span></button>
       <button class="filter-tab" data-filter="naszyjniki">Naszyjniki <span class="filter-tab__count">5</span></button>
       <button class="filter-tab" data-filter="bransoletki">Bransoletki <span class="filter-tab__count">3</span></button>
       <button class="filter-tab" data-filter="dla-niego">Dla niego <span class="filter-tab__count">1</span></button>
@@ -262,6 +273,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   </div>
 </section>
 
+</main>
 <footer class="footer">
   <div class="wrap">
     <div class="footer__top">
@@ -285,7 +297,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
         </div>
         <div class="footer__col">
           <p class="footer__col-title">Prawne</p>
-          <a href="polityka-prywatnosci.html">Regulamin</a>
+          
           <a href="polityka-prywatnosci.html">Polityka prywatności</a>
           <a href="wysylka-i-zwroty.html">Wysyłka i zwroty</a>
         </div>
@@ -300,19 +312,19 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   </div>
 </footer><script>(function(){var b=document.querySelector(".hamburger"),n=document.getElementById("mobile-nav"),c=document.querySelector(".mobile-nav__close");function close(){b.setAttribute("aria-expanded","false");n.classList.remove("is-open");document.body.style.overflow=""}if(b&&n){b.onclick=function(){var o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",!o);n.classList.toggle("is-open",!o);document.body.style.overflow=o?"":"hidden"};if(c)c.onclick=close;n.querySelectorAll("a").forEach(function(a){a.onclick=close})}})()</script><script>(function(){var ts=document.querySelectorAll(".filter-tab"),cs=document.querySelectorAll(".product-card");ts.forEach(function(t){t.onclick=function(){ts.forEach(function(x){x.classList.remove("is-active")});t.classList.add("is-active");var f=t.getAttribute("data-filter");cs.forEach(function(c){c.style.display=(f==="all"||c.getAttribute("data-category")===f)?"":"none"})}})})()</script><script>(function(){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("is-visible")})},{threshold:0.08,rootMargin:"0px 0px -40px 0px"});document.querySelectorAll("[data-anim]").forEach(function(el){o.observe(el)});setTimeout(function(){document.querySelectorAll(".hero [data-anim], .page-hero [data-anim]").forEach(function(el){el.classList.add("is-visible")})},100)})()</script><script>
 (function(){
-  fetch('https://maystone.pl/products.json').then(function(r){return r.json()}).then(function(products){
+  fetch('products.json').then(function(r){return r.json()}).then(function(products){
     var cats={};
     products.forEach(function(p){cats[p.category]=(cats[p.category]||0)+1});
     var tabsEl=document.getElementById('filter-tabs');
     if(tabsEl){
       var catLabels={naszyjniki:'Naszyjniki',bransoletki:'Bransoletki','dla-niego':'Dla niego',kolczyki:'Kolczyki'};
-      var h='<button class="filter-tab is-active" data-filter="all">Wszystko <span class="filter-tab__count">'+products.length+'</span></button>';
-      Object.keys(cats).forEach(function(c){h+='<button class="filter-tab" data-filter="'+c+'">'+(catLabels[c]||c)+' <span class="filter-tab__count">'+cats[c]+'</span></button>'});
+      var h='<button class="filter-tab is-active" aria-pressed="true" data-filter="all">Wszystko <span class="filter-tab__count">'+products.length+'</span></button>';
+      Object.keys(cats).forEach(function(c){h+='<button class="filter-tab" aria-pressed="false" data-filter="'+c+'">'+(catLabels[c]||c)+' <span class="filter-tab__count">'+cats[c]+'</span></button>'});
       tabsEl.innerHTML=h;
       tabsEl.querySelectorAll('.filter-tab').forEach(function(tab){
         tab.onclick=function(){
-          tabsEl.querySelectorAll('.filter-tab').forEach(function(t){t.classList.remove('is-active')});
-          tab.classList.add('is-active');
+          tabsEl.querySelectorAll('.filter-tab').forEach(function(t){t.classList.remove('is-active');t.setAttribute('aria-pressed','false')});
+          tab.classList.add('is-active');tab.setAttribute('aria-pressed','true');
           var f=tab.getAttribute('data-filter');
           document.querySelectorAll('#products-grid .product-card').forEach(function(c){c.style.display=(f==='all'||c.getAttribute('data-category')===f)?'':'none'});
         }
@@ -323,7 +335,8 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
       products.sort(function(a,b){return a.order-b.order});
       var html='';
       products.forEach(function(p,i){
-        var imgSrc=p.image||"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' fill='%23F5F3EF'%3E%3Crect width='800' height='600'/%3E%3Ctext x='400' y='300' text-anchor='middle' fill='%23736F6B' font-size='14'%3EZdjęcie wkrótce%3C/text%3E%3C/svg%3E";
+        var b=p.image&&'img/'+p.image.replace(/\.jpg$/i,'').toLowerCase();
+        var imgSrc=b?b+'-800.webp" srcset="'+b+'-480.webp 480w, '+b+'-800.webp 800w, '+b+'-1280.webp 1280w" sizes="(min-width: 640px) 33vw, 50vw':"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' fill='%23F5F3EF'%3E%3Crect width='800' height='600'/%3E%3Ctext x='400' y='300' text-anchor='middle' fill='%23736F6B' font-size='14'%3EZdjęcie wkrótce%3C/text%3E%3C/svg%3E";
         html+='<a href="produkt-'+p.slug+'.html" class="product-card" data-anim data-anim-delay="'+(i%3+1)+'" data-category="'+p.category+'"><div class="product-card__img"><img src="'+imgSrc+'" alt="'+p.name+'" loading="lazy"><span class="product-card__tag">'+p.tag+'</span></div><div class="product-card__body"><p class="product-card__name">'+p.name+'</p><p class="product-card__price">'+p.price+'</p></div></a>'
       });
       grid.innerHTML=html;

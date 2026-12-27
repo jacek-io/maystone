@@ -27,7 +27,7 @@
 :root {
   --sage: #9FBAB0; --sage-text: #3A6F62;
   --coral: #E8845C; --coral-text: #A54E2B;
-  --black: #191918; --dark: #2D2D2A; --body: #55524E; --muted: #736F6B;
+  --black: #191918; --dark: #2D2D2A; --body: #55524E; --muted: #6F6B67;
   --border: #E8E5E0; --bg-alt: #F5F3EF; --bg-warm: #FAF9F7; --white: #FFFFFF;
   --footer-bg: #191918; --footer-text: #E8E5E0; --footer-muted: #9A958F;
   --font: 'DM Sans', -apple-system, 'Segoe UI', system-ui, sans-serif;
@@ -41,9 +41,9 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; border: none; background: none; }
 
 /* Marquee */
-.marquee { background: #ED835B; color: var(--white); overflow: hidden; padding: 8px 0; white-space: nowrap; }
+.marquee { background: #ED835B; color: var(--black); overflow: hidden; padding: 8px 0; white-space: nowrap; }
 .marquee__track { display: inline-flex; gap: 48px; animation: marquee 30s linear infinite; }
-.marquee__item { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; display: inline-flex; align-items: center; gap: 48px; }
+.marquee__item { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 48px; }
 .marquee__item::after { content: '✦'; font-size: 8px; opacity: 0.4; }
 @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
@@ -341,8 +341,8 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 .faq-icon::before { width: 14px; height: 1.5px; transform: translate(-50%, -50%); }
 .faq-icon::after { width: 1.5px; height: 14px; transform: translate(-50%, -50%); }
 .faq-item.is-open .faq-icon::after { transform: translate(-50%, -50%) rotate(90deg); opacity: 0; }
-.faq-a { font-size: 14px; font-weight: 300; color: var(--body); line-height: 1.7; max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.4s var(--ease), opacity 0.3s var(--ease), padding 0.4s var(--ease); }
-.faq-item.is-open .faq-a { max-height: 300px; opacity: 1; padding-bottom: 20px; }
+.faq-a { font-size: 14px; font-weight: 300; color: var(--body); line-height: 1.7; max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: visibility 0.4s, max-height 0.4s var(--ease), opacity 0.3s var(--ease), padding 0.4s var(--ease); }
+.faq-item.is-open .faq-a { max-height: 300px; opacity: 1; visibility: visible; padding-bottom: 20px; }
 
 /* ── Component responsive overrides (must come AFTER base styles) ── */
 @media (min-width: 640px) {
@@ -360,6 +360,16 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   .editorial__img img { aspect-ratio: 1; }
   .quotes-grid { gap: 24px; }
   .quote-card { padding: 32px 28px; }
+}
+
+/* Dostępność: fokus, ograniczony ruch */
+:focus-visible { outline: 3px solid #A54E2B; outline-offset: 3px; }
+.hero :focus-visible, footer :focus-visible { outline-color: #FFFFFF; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee__track { animation: none; }
+  [data-anim], .hero [data-anim], .page-hero [data-anim] { opacity: 1; transform: none; transition: none; }
 }
 </style>
 <script type="application/ld+json">
@@ -408,6 +418,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   <a href="journal.html">Journal</a>
   <a href="kontakt.html">Kontakt</a>
 </nav>
+<main>
 <section class="hero">
   <video class="hero__video" autoplay muted loop playsinline poster="hero-poster.jpg">
     <source src="hero.mp4" type="video/mp4">
@@ -421,9 +432,9 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
       <a href="katalog.html" class="btn btn--ghost">Zobacz kolekcję →</a>
     </div>
     <div class="hero__thumbs" data-anim>
-      <a href="produkt-ukojenie.html" class="hero__thumb-link" data-tooltip="Ukojenie"><img class="hero__thumb" src="Product_2_Image_1.jpg" alt="Ukojenie" loading="lazy"></a>
-      <a href="produkt-radosc.html" class="hero__thumb-link" data-tooltip="Radość"><img class="hero__thumb" src="product_8_image_1.jpg" alt="Radość" loading="lazy"></a>
-      <a href="produkt-aurora.html" class="hero__thumb-link" data-tooltip="Aurora"><img class="hero__thumb" src="Product_6_Image_1.jpg" alt="Aurora" loading="lazy"></a>
+      <a href="produkt-ukojenie.html" class="hero__thumb-link" data-tooltip="Ukojenie"><img class="hero__thumb" src="img/product_2_image_1-800.webp" srcset="img/product_2_image_1-480.webp 480w, img/product_2_image_1-800.webp 800w, img/product_2_image_1-1280.webp 1280w" sizes="80px" alt="Ukojenie" loading="lazy"></a>
+      <a href="produkt-radosc.html" class="hero__thumb-link" data-tooltip="Radość"><img class="hero__thumb" src="img/product_6_image_1-800.webp" srcset="img/product_6_image_1-480.webp 480w, img/product_6_image_1-800.webp 800w, img/product_6_image_1-1280.webp 1280w" sizes="80px" alt="Radość" loading="lazy"></a>
+      <a href="produkt-aurora.html" class="hero__thumb-link" data-tooltip="Aurora"><img class="hero__thumb" src="img/product_7_image_1-800.webp" srcset="img/product_7_image_1-480.webp 480w, img/product_7_image_1-800.webp 800w, img/product_7_image_1-1280.webp 1280w" sizes="80px" alt="Aurora" loading="lazy"></a>
     </div>
   </div>
 </section>
@@ -439,19 +450,19 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
     </div>
     <div class="intencje-grid">
       <article class="intencja-card" data-anim data-anim-delay="1">
-        <div class="intencja-card__img"><img src="product_10_image_3.jpg" alt="Siła i odwaga" loading="lazy"></div>
+        <div class="intencja-card__img"><img src="img/product_10_image_3-800.webp" srcset="img/product_10_image_3-480.webp 480w, img/product_10_image_3-800.webp 800w, img/product_10_image_3-1280.webp 1280w" sizes="(min-width: 640px) 33vw, 50vw" alt="Siła i odwaga" loading="lazy"></div>
         <div class="intencja-card__body"><h3 class="intencja-card__title">Siła i odwaga</h3><p class="intencja-card__desc">Kamienie, które przypominają o Twojej wewnętrznej sile.</p></div>
       </article>
       <article class="intencja-card" data-anim data-anim-delay="2">
-        <div class="intencja-card__img"><img src="product_7_image_3.jpg" alt="Spokój i klarowność" loading="lazy"></div>
+        <div class="intencja-card__img"><img src="img/product_7_image_3-800.webp" srcset="img/product_7_image_3-480.webp 480w, img/product_7_image_3-800.webp 800w, img/product_7_image_3-1280.webp 1280w" sizes="(min-width: 640px) 33vw, 50vw" alt="Spokój i klarowność" loading="lazy"></div>
         <div class="intencja-card__body"><h3 class="intencja-card__title">Spokój i klarowność</h3><p class="intencja-card__desc">Biżuteria jako cichy punkt równowagi w codziennym pędzie.</p></div>
       </article>
       <article class="intencja-card" data-anim data-anim-delay="3">
-        <div class="intencja-card__img"><img src="product_8_image_3.jpg" alt="Miłość i bliskość" loading="lazy"></div>
+        <div class="intencja-card__img"><img src="img/product_8_image_3-800.webp" srcset="img/product_8_image_3-480.webp 480w, img/product_8_image_3-800.webp 800w, img/product_8_image_3-1280.webp 1280w" sizes="(min-width: 640px) 33vw, 50vw" alt="Miłość i bliskość" loading="lazy"></div>
         <div class="intencja-card__body"><h3 class="intencja-card__title">Miłość i bliskość</h3><p class="intencja-card__desc">Bo troska o siebie też jest aktem miłości.</p></div>
       </article>
       <article class="intencja-card" data-anim data-anim-delay="4">
-        <div class="intencja-card__img"><img src="product_9_image_2.jpg" alt="Nowy początek" loading="lazy"></div>
+        <div class="intencja-card__img"><img src="img/product_9_image_2-800.webp" srcset="img/product_9_image_2-480.webp 480w, img/product_9_image_2-800.webp 800w, img/product_9_image_2-1280.webp 1280w" sizes="(min-width: 640px) 33vw, 50vw" alt="Nowy początek" loading="lazy"></div>
         <div class="intencja-card__body"><h3 class="intencja-card__title">Nowy początek</h3><p class="intencja-card__desc">Coś, co symbolizuje Twoje „ruszam dalej".</p></div>
       </article>
     </div>
@@ -492,7 +503,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   <div class="wrap">
     <div class="section-header">
       <div><p class="eyebrow" data-anim>Kolekcja</p><h2 class="section-header__title" data-anim data-anim-delay="1">Najczęściej<br>wybierane projekty</h2></div>
-      <p class="section-header__desc">Każdy egzemplarz jest tworzony ręcznie z kamieni naturalnych, z intencją i uwagą do detali. Nie sprzedajemy on line — zamów indywidualnie.</p>
+      <p class="section-header__desc">Każdy egzemplarz jest tworzony ręcznie z kamieni naturalnych, z intencją i uwagą do detali. Nie sprzedajemy online — zamów indywidualnie.</p>
     </div>
     <div class="products-grid" id="kolekcja-grid"></div>
     <div class="products-more"><a href="katalog.html" class="btn btn--outline">Zobacz całą kolekcję →</a></div>
@@ -502,7 +513,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 <section class="section">
   <div class="wrap">
     <div class="editorial">
-      <div class="editorial__img" data-anim="img-reveal"><img src="Product_6_Image_3.jpg" alt="Biżuteria z kamieni naturalnych — zbliżenie" loading="lazy"></div>
+      <div class="editorial__img" data-anim="img-reveal"><img src="img/product_6_image_3-800.webp" srcset="img/product_6_image_3-480.webp 480w, img/product_6_image_3-800.webp 800w, img/product_6_image_3-1280.webp 1280w" sizes="(min-width: 640px) 33vw, 50vw" alt="Biżuteria z kamieni naturalnych — zbliżenie" loading="lazy"></div>
       <div class="editorial__text">
         <p class="eyebrow" data-anim>Z fragmentu historii</p>
         <h2 class="editorial__title" data-anim data-anim-delay="1">Masz naszyjnik babci, który sam nie nosi się już dobrze — lub swoją ulubioną biżuterię, która się posypała?</h2>
@@ -517,14 +528,14 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 <section class="section section--alt">
   <div class="wrap">
     <div class="editorial editorial--reverse">
-      <div class="editorial__img" data-anim="img-reveal"><img src="maystone_bizuteria_gdynia.jpg" alt="Ręczne tworzenie biżuterii — pracownia" loading="lazy"></div>
+      <div class="editorial__img" data-anim="img-reveal"><img src="img/maystone_bizuteria_gdynia-800.webp" srcset="img/maystone_bizuteria_gdynia-480.webp 480w, img/maystone_bizuteria_gdynia-800.webp 800w, img/maystone_bizuteria_gdynia-1280.webp 1280w" sizes="(min-width: 640px) 33vw, 50vw" alt="Ręczne tworzenie biżuterii — pracownia" loading="lazy"></div>
       <div class="editorial__text">
         <p class="eyebrow" data-anim>Pracownia</p>
         <h2 class="editorial__title" data-anim data-anim-delay="1">Ręcznie, spokojnie, z&nbsp;uwagą</h2>
         <p class="editorial__body" data-anim data-anim-delay="2">Nazywam się Maja i każdą biżuterię tworzę własnymi rękami. Nie mam linii produkcyjnej ani zespołu — jest tylko moja pracownia, kamienie i Twoja historia.</p>
         <p class="editorial__body" data-anim data-anim-delay="3">Tworzę biżuterię z naturalnych kamieni z uważnością i intencją — każda sztuka jest wyjątkowa, tak jak osoba, która ją nosi. W mojej ofercie znajdziesz zarówno pojedyncze egzemplarze dostępne od ręki, jak i możliwość zamówienia biżuterii stworzonej specjalnie dla Ciebie. Realizuję projekty indywidualne, dopasowane do Twoich potrzeb i upodobań — możesz wybrać ulubioną kolorystykę, kamienie odpowiadające Twojemu znakowi zodiaku, a także określić energię lub intencję, którą ma nieść Twoja biżuteria.</p>
         <p class="editorial__body" data-anim data-anim-delay="4">Jeśli szukasz inspiracji, zajrzyj do galerii — znajdziesz tam przykłady moich dotychczasowych realizacji, na których możesz się wzorować lub które mogą stać się punktem wyjścia do stworzenia czegoś w pełni Twojego.</p>
-        <p class="editorial__body" data-anim data-anim-delay="5">Z przyjemnością stworzę dla Ciebie coś naprawdę osobistego. Piszesz do mnie, a ja odpowiadam — nie automat, nie formularz, tylko ja.</p>
+        <p class="editorial__body" data-anim data-anim-delay="5">Z przyjemnością stworzę dla Ciebie coś naprawdę osobistego. Piszesz do mnie, a ja odpowiadam — nie automat, tylko ja.</p>
       </div>
     </div>
   </div>
@@ -571,9 +582,9 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
       <p class="section-header__desc">Proste wskazówki pielęgnacji, stylizacji i inspiracje.</p>
     </div>
     <div class="journal-grid">
-      <a href="journal-pielegnacja.html" class="journal-card" data-anim data-anim-delay="1"><div class="journal-card__img"><img src="maystone_maya_kaminsky.jpg" alt="Pielęgnacja" loading="lazy"></div><div class="journal-card__body"><p class="journal-card__tag">Pielęgnacja</p><h3 class="journal-card__title">Jak dbać o biżuterię z kamieni naturalnych</h3></div></a>
-      <a href="journal-dobieranie.html" class="journal-card" data-anim data-anim-delay="2"><div class="journal-card__img"><img src="maystone_kamienie.jpg" alt="Poradnik" loading="lazy"></div><div class="journal-card__body"><p class="journal-card__tag">Poradnik</p><h3 class="journal-card__title">Jak dobrać naszyjnik lub kolczyki do swoich rysów</h3></div></a>
-      <a href="journal-pracownia.html" class="journal-card" data-anim data-anim-delay="3"><div class="journal-card__img"><img src="maystone_bizuteria.jpg" alt="Rzemiosło" loading="lazy"></div><div class="journal-card__body"><p class="journal-card__tag">Rzemiosło</p><h3 class="journal-card__title">W pracowni — jak powstaje Twoja biżuteria</h3></div></a>
+      <a href="journal-pielegnacja.html" class="journal-card" data-anim data-anim-delay="1"><div class="journal-card__img"><img src="img/maystone_maya_kaminsky-800.webp" srcset="img/maystone_maya_kaminsky-480.webp 480w, img/maystone_maya_kaminsky-800.webp 800w, img/maystone_maya_kaminsky-1280.webp 1280w" sizes="(min-width: 640px) 33vw, 50vw" alt="Pielęgnacja" loading="lazy"></div><div class="journal-card__body"><p class="journal-card__tag">Pielęgnacja</p><h3 class="journal-card__title">Jak dbać o biżuterię z kamieni naturalnych</h3></div></a>
+      <a href="journal-dobieranie.html" class="journal-card" data-anim data-anim-delay="2"><div class="journal-card__img"><img src="img/maystone_kamienie-800.webp" srcset="img/maystone_kamienie-480.webp 480w, img/maystone_kamienie-800.webp 800w, img/maystone_kamienie-1280.webp 1280w" sizes="(min-width: 640px) 33vw, 50vw" alt="Poradnik" loading="lazy"></div><div class="journal-card__body"><p class="journal-card__tag">Poradnik</p><h3 class="journal-card__title">Jak dobrać naszyjnik lub kolczyki do swoich rysów</h3></div></a>
+      <a href="journal-pracownia.html" class="journal-card" data-anim data-anim-delay="3"><div class="journal-card__img"><img src="img/maystone_bizuteria-800.webp" srcset="img/maystone_bizuteria-480.webp 480w, img/maystone_bizuteria-800.webp 800w, img/maystone_bizuteria-1280.webp 1280w" sizes="(min-width: 640px) 33vw, 50vw" alt="Rzemiosło" loading="lazy"></div><div class="journal-card__body"><p class="journal-card__tag">Rzemiosło</p><h3 class="journal-card__title">W pracowni — jak powstaje Twoja biżuteria</h3></div></a>
     </div>
     <div class="journal-more"><a href="journal.html" class="btn btn--outline">Cały journal →</a></div>
   </div>
@@ -589,28 +600,28 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
       </div>
       <div class="faq-list" data-anim>
       <div class="faq-item">
-        <button class="faq-q">Jak długo trwa realizacja zamówienia?<span class="faq-icon"></span></button>
-        <div class="faq-a">Standardowo 7-14 dni roboczych od akceptacji projektu. Jeśli potrzebujesz szybciej, oferuję tryb ekspresowy (3-5 dni) z dopłatą 30%.</div>
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-1">Jak długo trwa realizacja zamówienia?<span class="faq-icon"></span></button>
+        <div class="faq-a" id="faq-1">Standardowo 7-14 dni roboczych od akceptacji projektu. Jeśli potrzebujesz szybciej, oferuję tryb ekspresowy (3-5 dni) z dopłatą 30%.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">Nie znam się na kamieniach — jak wybrać?<span class="faq-icon"></span></button>
-        <div class="faq-a">Nie musisz! Wystarczy, że opowiesz mi, co przeżywasz albo czego szukasz — siły, spokoju, nowego początku. Dobieram kamienie za Ciebie i wysyłam propozycję do akceptacji.</div>
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-2">Nie znam się na kamieniach — jak wybrać?<span class="faq-icon"></span></button>
+        <div class="faq-a" id="faq-2">Nie musisz! Wystarczy, że opowiesz mi, co przeżywasz albo czego szukasz — siły, spokoju, nowego początku. Dobieram kamienie za Ciebie i wysyłam propozycję do akceptacji.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">Czy mogę wysłać swój kamień lub element starej biżuterii?<span class="faq-icon"></span></button>
-        <div class="faq-a">Tak! Chętnie włączam elementy starej biżuterii — koraliki, kamienie, wisiorki — w nowy projekt. To piękny sposób, by dać im drugie życie.</div>
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-3">Czy mogę wysłać swój kamień lub element starej biżuterii?<span class="faq-icon"></span></button>
+        <div class="faq-a" id="faq-3">Tak! Chętnie włączam elementy starej biżuterii — koraliki, kamienie, wisiorki — w nowy projekt. To piękny sposób, by dać im drugie życie.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">Ile kosztuje biżuteria?<span class="faq-icon"></span></button>
-        <div class="faq-a">Naszyjniki od 189 zł, bransoletki od 129 zł. Finalna cena zależy od kamieni i stopnia złożoności — zawsze podaję ją przed rozpoczęciem pracy.</div>
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-4">Ile kosztuje biżuteria?<span class="faq-icon"></span></button>
+        <div class="faq-a" id="faq-4">Naszyjniki od 189 zł, bransoletki od 129 zł. Finalna cena zależy od kamieni i stopnia złożoności — zawsze podaję ją przed rozpoczęciem pracy.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">Czy wysyłacie za granicę?<span class="faq-icon"></span></button>
-        <div class="faq-a">Tak, wysyłam do krajów UE. Koszt wysyłki zagranicznej ustalamy indywidualnie — napisz do mnie, a podam szczegóły.</div>
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-5">Czy wysyłacie za granicę?<span class="faq-icon"></span></button>
+        <div class="faq-a" id="faq-5">Tak, wysyłam do krajów UE. Koszt wysyłki zagranicznej ustalamy indywidualnie — napisz do mnie, a podam szczegóły.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">Jak dbać o biżuterię z kamieni naturalnych?<span class="faq-icon"></span></button>
-        <div class="faq-a">Unikaj kontaktu z perfumami i wodą. Przechowuj oddzielnie, najlepiej w woreczku. Czyść delikatnie suchą szmatką. Więcej wskazówek znajdziesz w naszym journal.</div>
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-6">Jak dbać o biżuterię z kamieni naturalnych?<span class="faq-icon"></span></button>
+        <div class="faq-a" id="faq-6">Unikaj kontaktu z perfumami i wodą. Przechowuj oddzielnie, najlepiej w woreczku. Czyść delikatnie suchą szmatką. Więcej wskazówek znajdziesz w naszym journal.</div>
       </div>
       </div>
     </div>
@@ -632,12 +643,12 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
       <a href="https://www.instagram.com/may_stone_/" target="_blank" rel="noopener" class="btn btn--outline">Obserwuj →</a>
     </div>
     <a href="https://www.instagram.com/may_stone_/" target="_blank" rel="noopener" class="insta__grid">
-      <div class="insta__item"><img src="instagram_1.jpg" alt="@may_stone_" loading="lazy"></div>
-      <div class="insta__item"><img src="instagram_2.jpg" alt="@may_stone_" loading="lazy"></div>
-      <div class="insta__item"><img src="instagram_3.jpg" alt="@may_stone_" loading="lazy"></div>
-      <div class="insta__item"><img src="instagram_4.jpg" alt="@may_stone_" loading="lazy"></div>
-      <div class="insta__item"><img src="instagram_5.jpg" alt="@may_stone_" loading="lazy"></div>
-      <div class="insta__item"><img src="instagram_6.jpg" alt="@may_stone_" loading="lazy"></div>
+      <div class="insta__item"><img src="img/instagram_1-616.webp" srcset="img/instagram_1-480.webp 480w, img/instagram_1-616.webp 616w" sizes="(min-width: 640px) 33vw, 50vw" alt="@may_stone_" loading="lazy"></div>
+      <div class="insta__item"><img src="img/instagram_2-616.webp" srcset="img/instagram_2-480.webp 480w, img/instagram_2-616.webp 616w" sizes="(min-width: 640px) 33vw, 50vw" alt="@may_stone_" loading="lazy"></div>
+      <div class="insta__item"><img src="img/instagram_3-616.webp" srcset="img/instagram_3-480.webp 480w, img/instagram_3-616.webp 616w" sizes="(min-width: 640px) 33vw, 50vw" alt="@may_stone_" loading="lazy"></div>
+      <div class="insta__item"><img src="img/instagram_4-616.webp" srcset="img/instagram_4-480.webp 480w, img/instagram_4-616.webp 616w" sizes="(min-width: 640px) 33vw, 50vw" alt="@may_stone_" loading="lazy"></div>
+      <div class="insta__item"><img src="img/instagram_5-616.webp" srcset="img/instagram_5-480.webp 480w, img/instagram_5-616.webp 616w" sizes="(min-width: 640px) 33vw, 50vw" alt="@may_stone_" loading="lazy"></div>
+      <div class="insta__item"><img src="img/instagram_6-616.webp" srcset="img/instagram_6-480.webp 480w, img/instagram_6-616.webp 616w" sizes="(min-width: 640px) 33vw, 50vw" alt="@may_stone_" loading="lazy"></div>
     </a>
     <!-- To replace with real feed: paste ElfSight/Behold/SnapWidget embed code here -->
   </div>
@@ -673,6 +684,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
 </button>
 
+</main>
 <footer class="footer">
   <div class="wrap">
     <div class="footer__top">
@@ -696,7 +708,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
         </div>
         <div class="footer__col">
           <p class="footer__col-title">Prawne</p>
-          <a href="polityka-prywatnosci.html">Regulamin</a>
+          
           <a href="polityka-prywatnosci.html">Polityka prywatności</a>
           <a href="wysylka-i-zwroty.html">Wysyłka i zwroty</a>
         </div>
@@ -710,11 +722,12 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
     </div>
   </div>
 </footer>
-<script>(function(){var b=document.querySelector(".hamburger"),n=document.getElementById("mobile-nav"),c=document.querySelector(".mobile-nav__close");function close(){b.setAttribute("aria-expanded","false");n.classList.remove("is-open");document.body.style.overflow=""}if(b&&n){b.onclick=function(){var o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",!o);n.classList.toggle("is-open",!o);document.body.style.overflow=o?"":"hidden"};if(c)c.onclick=close;n.querySelectorAll("a").forEach(function(a){a.onclick=close})}})()</script><script>(function(){document.querySelectorAll(".faq-q").forEach(function(q){q.onclick=function(){var item=q.closest(".faq-item");var w=item.classList.contains("is-open");document.querySelectorAll(".faq-item.is-open").forEach(function(i){i.classList.remove("is-open")});if(!w)item.classList.add("is-open")}})})()</script><script>(function(){var b=document.querySelector(".scroll-top");if(!b)return;window.addEventListener("scroll",function(){b.classList.toggle("is-visible",window.scrollY>600)},{passive:true});b.onclick=function(){window.scrollTo({top:0,behavior:"smooth"})}})()</script><script>(function(){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("is-visible")})},{threshold:0.08,rootMargin:"0px 0px -40px 0px"});document.querySelectorAll("[data-anim]").forEach(function(el){o.observe(el)});setTimeout(function(){document.querySelectorAll(".hero [data-anim], .page-hero [data-anim]").forEach(function(el){el.classList.add("is-visible")})},100)})()</script><script>
+<script>(function(){var b=document.querySelector(".hamburger"),n=document.getElementById("mobile-nav"),c=document.querySelector(".mobile-nav__close");function close(){b.setAttribute("aria-expanded","false");n.classList.remove("is-open");document.body.style.overflow=""}if(b&&n){b.onclick=function(){var o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",!o);n.classList.toggle("is-open",!o);document.body.style.overflow=o?"":"hidden"};if(c)c.onclick=close;n.querySelectorAll("a").forEach(function(a){a.onclick=close})}})()</script><script>(function(){document.querySelectorAll(".faq-q").forEach(function(q){q.onclick=function(){var item=q.closest(".faq-item");var w=item.classList.contains("is-open");document.querySelectorAll(".faq-item.is-open").forEach(function(i){i.classList.remove("is-open");i.querySelector(".faq-q").setAttribute("aria-expanded","false")});if(!w){item.classList.add("is-open");q.setAttribute("aria-expanded","true")}}})})()</script><script>(function(){var b=document.querySelector(".scroll-top");if(!b)return;window.addEventListener("scroll",function(){b.classList.toggle("is-visible",window.scrollY>600)},{passive:true});b.onclick=function(){window.scrollTo({top:0,behavior:"smooth"})}})()</script><script>(function(){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("is-visible")})},{threshold:0.08,rootMargin:"0px 0px -40px 0px"});document.querySelectorAll("[data-anim]").forEach(function(el){o.observe(el)});setTimeout(function(){document.querySelectorAll(".hero [data-anim], .page-hero [data-anim]").forEach(function(el){el.classList.add("is-visible")})},100)})()</script><script>
 (function(){
   var kg=document.getElementById('kolekcja-grid');
+  function pic(f){var b='img/'+f.replace(/\.jpg$/i,'').toLowerCase();return 'src="'+b+'-800.webp" srcset="'+b+'-480.webp 480w, '+b+'-800.webp 800w, '+b+'-1280.webp 1280w" sizes="(min-width: 640px) 33vw, 50vw"'}
   if(!kg) return;
-  fetch('https://maystone.pl/products.json')
+  fetch('products.json')
     .then(function(r){
       if(!r.ok) throw new Error('HTTP '+r.status);
       return r.json();
@@ -725,7 +738,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
       if(featured.length===0) return;
       kg.innerHTML=featured.map(function(p,i){
         return '<a href="produkt-'+p.slug+'.html" class="product-card" data-anim data-anim-delay="'+(i%3+1)+'" data-category="'+p.category+'">'
-          +'<div class="product-card__img"><img src="'+p.image+'" alt="'+p.name+'" loading="lazy"><span class="product-card__tag">'+p.tag+'</span></div>'
+          +'<div class="product-card__img"><img '+pic(p.image)+' alt="'+p.name+'" loading="lazy"><span class="product-card__tag">'+p.tag+'</span></div>'
           +'<div class="product-card__body"><p class="product-card__name">'+p.name+'</p><p class="product-card__price">'+p.price+'</p></div></a>';
       }).join('');
       var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("is-visible")})},{threshold:0.08});
@@ -747,4 +760,5 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   });
 })();
 </script>
+<script>(function(){var v=document.querySelector(".hero__video");if(v&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause()}})()</script>
 </body></html>

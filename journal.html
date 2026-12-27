@@ -27,7 +27,7 @@
 :root {
   --sage: #9FBAB0; --sage-text: #3A6F62;
   --coral: #E8845C; --coral-text: #A54E2B;
-  --black: #191918; --dark: #2D2D2A; --body: #55524E; --muted: #736F6B;
+  --black: #191918; --dark: #2D2D2A; --body: #55524E; --muted: #6F6B67;
   --border: #E8E5E0; --bg-alt: #F5F3EF; --bg-warm: #FAF9F7; --white: #FFFFFF;
   --footer-bg: #191918; --footer-text: #E8E5E0; --footer-muted: #9A958F;
   --font: 'DM Sans', -apple-system, 'Segoe UI', system-ui, sans-serif;
@@ -41,9 +41,9 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; border: none; background: none; }
 
 /* Marquee */
-.marquee { background: #ED835B; color: var(--white); overflow: hidden; padding: 8px 0; white-space: nowrap; }
+.marquee { background: #ED835B; color: var(--black); overflow: hidden; padding: 8px 0; white-space: nowrap; }
 .marquee__track { display: inline-flex; gap: 48px; animation: marquee 30s linear infinite; }
-.marquee__item { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; display: inline-flex; align-items: center; gap: 48px; }
+.marquee__item { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 48px; }
 .marquee__item::after { content: '✦'; font-size: 8px; opacity: 0.4; }
 @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
@@ -239,6 +239,16 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 @media (min-width: 960px) {
   .journal-entry__body { padding: 28px; }
 }
+
+/* Dostępność: fokus, ograniczony ruch */
+:focus-visible { outline: 3px solid #A54E2B; outline-offset: 3px; }
+.hero :focus-visible, footer :focus-visible { outline-color: #FFFFFF; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee__track { animation: none; }
+  [data-anim], .hero [data-anim], .page-hero [data-anim] { opacity: 1; transform: none; transition: none; }
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"maystone™","description":"Ręcznie robiona biżuteria z kamieni naturalnych. Każdy element tworzony indywidualnie z intencją.","url":"https://maystone.pl","telephone":"+48513849144","email":"czesc@maystone.pl","address":{"@type":"PostalAddress","addressLocality":"Gdynia","addressCountry":"PL"},"priceRange":"109-199 zł","image":"https://maystone.pl/Product_2_Image_1.jpg","sameAs":["https://www.instagram.com/may_stone_/","https://www.facebook.com/maystone.pl/","https://www.tiktok.com/@may_stone_"]}
@@ -281,6 +291,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   <a href="kontakt.html">Kontakt</a>
 </nav>
 
+<main>
 <section class="page-hero" style="background: var(--bg-alt);">
   <div class="wrap">
     <p class="eyebrow page-hero__eyebrow" data-anim>Journal</p>
@@ -293,7 +304,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   <div class="wrap">
     <div class="journal-grid">
       <a href="journal-pielegnacja.html" class="journal-entry" data-anim data-anim-delay="1">
-        <div class="journal-entry__img"><img src="maystone_maya_kaminsky.jpg" alt="Jak dbać o biżuterię z kamieni naturalnych" loading="lazy"></div>
+        <div class="journal-entry__img"><img src="img/maystone_maya_kaminsky-800.webp" srcset="img/maystone_maya_kaminsky-480.webp 480w, img/maystone_maya_kaminsky-800.webp 800w, img/maystone_maya_kaminsky-1280.webp 1280w" sizes="(min-width: 640px) 33vw, 100vw" alt="Jak dbać o biżuterię z kamieni naturalnych" loading="lazy"></div>
         <div class="journal-entry__body">
           <span class="journal-entry__tag">Pielęgnacja</span>
           <h2 class="journal-entry__title">Jak dbać o biżuterię z kamieni naturalnych</h2>
@@ -301,7 +312,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
         </div>
       </a>
       <a href="journal-dobieranie.html" class="journal-entry" data-anim data-anim-delay="2">
-        <div class="journal-entry__img"><img src="maystone_kamienie.jpg" alt="Jak dobrać naszyjnik lub kolczyki do swoich rysów" loading="lazy"></div>
+        <div class="journal-entry__img"><img src="img/maystone_kamienie-800.webp" srcset="img/maystone_kamienie-480.webp 480w, img/maystone_kamienie-800.webp 800w, img/maystone_kamienie-1280.webp 1280w" sizes="(min-width: 640px) 33vw, 100vw" alt="Jak dobrać naszyjnik lub kolczyki do swoich rysów" loading="lazy"></div>
         <div class="journal-entry__body">
           <span class="journal-entry__tag">Poradnik</span>
           <h2 class="journal-entry__title">Jak dobrać naszyjnik lub kolczyki do swoich rysów</h2>
@@ -309,7 +320,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
         </div>
       </a>
       <a href="journal-pracownia.html" class="journal-entry" data-anim data-anim-delay="1">
-        <div class="journal-entry__img"><img src="maystone_bizuteria.jpg" alt="W pracowni — jak powstaje Twoja biżuteria" loading="lazy"></div>
+        <div class="journal-entry__img"><img src="img/maystone_bizuteria-800.webp" srcset="img/maystone_bizuteria-480.webp 480w, img/maystone_bizuteria-800.webp 800w, img/maystone_bizuteria-1280.webp 1280w" sizes="(min-width: 640px) 33vw, 100vw" alt="W pracowni — jak powstaje Twoja biżuteria" loading="lazy"></div>
         <div class="journal-entry__body">
           <span class="journal-entry__tag">Rzemiosło</span>
           <h2 class="journal-entry__title">W pracowni — jak powstaje Twoja biżuteria</h2>
@@ -317,7 +328,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
         </div>
       </a>
       <a href="journal-kwarc-rozowy.html" class="journal-entry" data-anim data-anim-delay="2">
-        <div class="journal-entry__img"><img src="maystone_kamienie.jpg" alt="Kwarc różowy — kamień bezwarunkowej miłości" loading="lazy"></div>
+        <div class="journal-entry__img"><img src="img/maystone_kamienie-800.webp" srcset="img/maystone_kamienie-480.webp 480w, img/maystone_kamienie-800.webp 800w, img/maystone_kamienie-1280.webp 1280w" sizes="(min-width: 640px) 33vw, 100vw" alt="Kwarc różowy — kamień bezwarunkowej miłości" loading="lazy"></div>
         <div class="journal-entry__body">
           <span class="journal-entry__tag">Kamienie</span>
           <h2 class="journal-entry__title">Kwarc różowy — kamień bezwarunkowej miłości</h2>
@@ -325,7 +336,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
         </div>
       </a>
       <a href="journal-noszenie-kamieni.html" class="journal-entry" data-anim data-anim-delay="1">
-        <div class="journal-entry__img"><img src="maystone_bizuteria_gdynia.jpg" alt="5 sposobów na noszenie kamieni na co dzień" loading="lazy"></div>
+        <div class="journal-entry__img"><img src="img/maystone_bizuteria_gdynia-800.webp" srcset="img/maystone_bizuteria_gdynia-480.webp 480w, img/maystone_bizuteria_gdynia-800.webp 800w, img/maystone_bizuteria_gdynia-1280.webp 1280w" sizes="(min-width: 640px) 33vw, 100vw" alt="5 sposobów na noszenie kamieni na co dzień" loading="lazy"></div>
         <div class="journal-entry__body">
           <span class="journal-entry__tag">Inspiracja</span>
           <h2 class="journal-entry__title">5 sposobów na noszenie kamieni na co dzień</h2>
@@ -335,6 +346,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
     </div>
   </div>
 </section>
+</main>
 <footer class="footer">
   <div class="wrap">
     <div class="footer__top">
@@ -358,7 +370,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
         </div>
         <div class="footer__col">
           <p class="footer__col-title">Prawne</p>
-          <a href="polityka-prywatnosci.html">Regulamin</a>
+          
           <a href="polityka-prywatnosci.html">Polityka prywatności</a>
           <a href="wysylka-i-zwroty.html">Wysyłka i zwroty</a>
         </div>
