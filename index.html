@@ -362,16 +362,8 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   .quote-card { padding: 32px 28px; }
 }
 
-/* Dostępność: fokus, ograniczony ruch */
-:focus-visible { outline: 3px solid #A54E2B; outline-offset: 3px; }
-.hero :focus-visible, footer :focus-visible { outline-color: #FFFFFF; }
-.marquee:hover .marquee__track { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .marquee__track { animation: none; }
-  [data-anim], .hero [data-anim], .page-hero [data-anim] { opacity: 1; transform: none; transition: none; }
-}
 </style>
+<link rel="stylesheet" href="/site.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"maystone™","description":"Ręcznie robiona biżuteria z kamieni naturalnych. Każdy element tworzony indywidualnie z intencją.","url":"https://maystone.pl","telephone":"+48513849144","email":"czesc@maystone.pl","address":{"@type":"PostalAddress","addressLocality":"Gdynia","addressCountry":"PL"},"priceRange":"109-199 zł","image":"https://maystone.pl/Product_2_Image_1.jpg","sameAs":["https://www.instagram.com/may_stone_/","https://www.facebook.com/maystone.pl/","https://www.tiktok.com/@may_stone_"]}
 </script>
@@ -499,7 +491,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   </div>
 </section>
 
-<section class="section section--products">
+<section class="section section--products section--joined">
   <div class="wrap">
     <div class="section-header">
       <div><p class="eyebrow" data-anim>Kolekcja</p><h2 class="section-header__title" data-anim data-anim-delay="1">Najczęściej<br>wybierane projekty</h2></div>
@@ -575,7 +567,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   </div>
 </section>
 
-<section class="section">
+<section class="section section--joined">
   <div class="wrap">
     <div class="section-header">
       <div><p class="eyebrow" data-anim>Journal</p><h2 class="section-header__title" data-anim data-anim-delay="1">Praktyczne notatki<br>o biżuterii</h2></div>

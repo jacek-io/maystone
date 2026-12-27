@@ -223,16 +223,8 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 [data-anim="img-reveal"] { opacity: 0; transform: scale(1.04); transition: opacity 1s cubic-bezier(0.23,1,0.32,1), transform 1.2s cubic-bezier(0.23,1,0.32,1); }
 [data-anim="img-reveal"].is-visible { opacity: 1; transform: scale(1); }
 
-/* Dostępność: fokus, ograniczony ruch */
-:focus-visible { outline: 3px solid #A54E2B; outline-offset: 3px; }
-.hero :focus-visible, footer :focus-visible { outline-color: #FFFFFF; }
-.marquee:hover .marquee__track { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .marquee__track { animation: none; }
-  [data-anim], .hero [data-anim], .page-hero [data-anim] { opacity: 1; transform: none; transition: none; }
-}
 </style>
+<link rel="stylesheet" href="/site.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"maystone™","description":"Ręcznie robiona biżuteria z kamieni naturalnych. Każdy element tworzony indywidualnie z intencją.","url":"https://maystone.pl","telephone":"+48513849144","email":"czesc@maystone.pl","address":{"@type":"PostalAddress","addressLocality":"Gdynia","addressCountry":"PL"},"priceRange":"109-199 zł","image":"https://maystone.pl/Product_2_Image_1.jpg","sameAs":["https://www.instagram.com/may_stone_/","https://www.facebook.com/maystone.pl/","https://www.tiktok.com/@may_stone_"]}
 </script>
@@ -278,7 +270,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 </nav>
 
 <main>
-<section class="page-hero" style="background: var(--bg-alt);">
+<section class="page-hero page-hero--read" style="background: var(--bg-alt);">
   <div class="wrap">
     <a href="journal.html" class="product-back" data-anim>← Wróć do journala</a>
     <p class="eyebrow page-hero__eyebrow" data-anim>Inspiracja</p>
