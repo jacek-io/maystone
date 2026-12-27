@@ -94,16 +94,8 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 }
 @media (min-width: 1200px) { :root { --gutter: 64px; } }
 
-/* Dostępność: fokus, ograniczony ruch */
-:focus-visible { outline: 3px solid #A54E2B; outline-offset: 3px; }
-.hero :focus-visible, footer :focus-visible { outline-color: #FFFFFF; }
-.marquee:hover .marquee__track { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .marquee__track { animation: none; }
-  [data-anim], .hero [data-anim], .page-hero [data-anim] { opacity: 1; transform: none; transition: none; }
-}
 </style>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <div class="marquee" aria-hidden="true">
