@@ -299,11 +299,11 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
         <p class="product-details__desc" data-anim data-anim-delay="3">Choker stworzony z myślą o wyrazistej, radosnej energii. Kompozycja naturalnych kamieni uzupełniona elementami ceramicznymi tworzy wesołą, kolorową mozaikę pełną harmonii i pozytywnej energii. Kamienie te często kojarzone są z równowagą, jasnością myśli, radością i ugruntowaniem — idealny wybór dla kobiety, która pragnie dodać swojej codzienności koloru, lekkości i wyjątkowego charakteru.</p>
         <p class="product-details__stones-label">Kamienie</p>
         <div class="stone-chips"><span class="stone-chip"><span class="stone-dot" style="background:#9EC4D0;" title="Chalcedon"></span><span class="stone-name">Chalcedon</span></span><span class="stone-chip"><span class="stone-dot" style="background:#F7D57F;" title="Cytryn"></span><span class="stone-name">Cytryn</span></span><span class="stone-chip"><span class="stone-dot" style="background:#A55233;" title="Agat"></span><span class="stone-name">Agat</span></span><span class="stone-chip"><span class="stone-dot" style="background:#5A5A6A;" title="Hematyt"></span><span class="stone-name">Hematyt</span></span><span class="stone-chip"><span class="stone-dot" style="background:#F0EDE5;border:1px solid var(--border);" title="Perły słodkowodne"></span><span class="stone-name">Perły słodkowodne</span></span><span class="stone-chip"><span class="stone-dot" style="background:#1F3D7A;" title="Lapis lazuli"></span><span class="stone-name">Lapis lazuli</span></span><span class="stone-chip"><span class="stone-dot" style="background:#5B8C5A;" title="Jadeit"></span><span class="stone-name">Jadeit</span></span></div>
-        <a href="kontakt.html" class="btn btn--dark">Zamów ten wzór →</a>
+        <a href="#zapytanie" class="btn btn--dark">Zamów ten wzór <span aria-hidden="true">↓</span></a>
         <p class="product-details__note">Nie sprzedajemy online. Każdy element jest tworzony ręcznie na indywidualne zamówienie. Po złożeniu formularza odezwiemy się w ciągu 24h.</p>
 
-        <div class="product-order-form" data-anim data-anim-delay="4">
-          <h3 class="product-order-form__title">Szybkie zapytanie</h3>
+        <div class="product-order-form" id="zapytanie" data-anim data-anim-delay="4">
+          <h2 class="product-order-form__title">Zapytaj o wzór Wesołość</h2>
           <p class="product-order-form__desc">Zostaw email — odpowiemy z detalami i ceną dla tego wzoru.</p>
           <form class="form-grid" id="product-form" action="https://formspree.io/f/meerqdbn" method="POST">
             <div class="form-field"><label for="q-name">Imię</label><input type="text" id="q-name" name="name" placeholder="Anna" required></div>
@@ -432,5 +432,11 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
     el.textContent=e;
   });
 })();
+</script>
+<script>
+/* Na komputerze kursor od razu w polu; na telefonie bez klawiatury zasłaniającej formularz */
+document.querySelector('a[href="#zapytanie"]').addEventListener('click', () => {
+  if (matchMedia('(pointer: fine)').matches) setTimeout(() => document.getElementById('q-name')?.focus({ preventScroll: true }));
+});
 </script>
 </body></html>

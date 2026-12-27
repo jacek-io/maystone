@@ -83,3 +83,7 @@
   .marquee__track { animation: none; }
   [data-anim], .hero [data-anim], .page-hero [data-anim] { opacity: 1; transform: none; transition: none; }
 }
+
+/* Formularz zapytania na stronie produktu: cel przycisku „Zamów ten wzór" */
+.product-order-form { scroll-margin-top: 116px; } /* nagłówek 65px + przesunięcie animacji wejścia */
+.product-order-form:target { box-shadow: 0 0 0 1.5px var(--sage-text); }

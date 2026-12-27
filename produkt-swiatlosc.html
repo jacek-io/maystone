@@ -299,11 +299,11 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
         <p class="product-details__desc" data-anim data-anim-delay="3">Naszyjnik stworzony z myślą o lekkości i harmonii w codzienności. Kompozycja użytych kamieni łączy energię światła, równowagi i subtelnej elegancji. Kamienie te często kojarzone są z pozytywną energią, klarownością umysłu i wewnętrzną równowagą — idealny wybór dla kobiety, która pragnie dodać sobie pewności siebie, radości i harmonii w codziennym życiu.</p>
         <p class="product-details__stones-label">Kamienie</p>
         <div class="stone-chips"><span class="stone-chip"><span class="stone-dot" style="background:#F7D57F;" title="Cytryn"></span><span class="stone-name">Cytryn</span></span><span class="stone-chip"><span class="stone-dot" style="background:#D8CDB8;" title="Jaspis dalmatyński"></span><span class="stone-name">Jaspis dalmatyński</span></span><span class="stone-chip"><span class="stone-dot" style="background:#E0E5EC;border:1px solid var(--border);" title="Kryształ górski"></span><span class="stone-name">Kryształ górski</span></span></div>
-        <a href="kontakt.html" class="btn btn--dark">Zamów ten wzór →</a>
+        <a href="#zapytanie" class="btn btn--dark">Zamów ten wzór <span aria-hidden="true">↓</span></a>
         <p class="product-details__note">Nie sprzedajemy online. Każdy element jest tworzony ręcznie na indywidualne zamówienie. Po złożeniu formularza odezwiemy się w ciągu 24h.</p>
 
-        <div class="product-order-form" data-anim data-anim-delay="4">
-          <h3 class="product-order-form__title">Szybkie zapytanie</h3>
+        <div class="product-order-form" id="zapytanie" data-anim data-anim-delay="4">
+          <h2 class="product-order-form__title">Zapytaj o wzór Światłość</h2>
           <p class="product-order-form__desc">Zostaw email — odpowiemy z detalami i ceną dla tego wzoru.</p>
           <form class="form-grid" id="product-form" action="https://formspree.io/f/meerqdbn" method="POST">
             <div class="form-field"><label for="q-name">Imię</label><input type="text" id="q-name" name="name" placeholder="Anna" required></div>
@@ -432,5 +432,11 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
     el.textContent=e;
   });
 })();
+</script>
+<script>
+/* Na komputerze kursor od razu w polu; na telefonie bez klawiatury zasłaniającej formularz */
+document.querySelector('a[href="#zapytanie"]').addEventListener('click', () => {
+  if (matchMedia('(pointer: fine)').matches) setTimeout(() => document.getElementById('q-name')?.focus({ preventScroll: true }));
+});
 </script>
 </body></html>

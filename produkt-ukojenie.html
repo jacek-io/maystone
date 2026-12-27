@@ -299,11 +299,11 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
         <p class="product-details__desc" data-anim data-anim-delay="3">Naszyjnik stworzony z myślą o harmonii i subtelnej sile. Kompozycja naturalnego jadeitu, pereł słodkowodnych i hematytu łączy elegancję z ugruntowującą energią. Kamienie te często kojarzone są z równowagą, spokojem i poczuciem bezpieczeństwa — idealny wybór dla kobiety, która pragnie nosić przy sobie harmonię, pewność siebie i delikatną kobiecość.</p>
         <p class="product-details__stones-label">Kamienie</p>
         <div class="stone-chips"><span class="stone-chip"><span class="stone-dot" style="background:#5B8C5A;" title="Jadeit"></span><span class="stone-name">Jadeit</span></span><span class="stone-chip"><span class="stone-dot" style="background:#5A5A6A;" title="Hematyt"></span><span class="stone-name">Hematyt</span></span><span class="stone-chip"><span class="stone-dot" style="background:#F0EDE5;border:1px solid var(--border);" title="Perły słodkowodne"></span><span class="stone-name">Perły słodkowodne</span></span></div>
-        <a href="kontakt.html" class="btn btn--dark">Zamów ten wzór →</a>
+        <a href="#zapytanie" class="btn btn--dark">Zamów ten wzór <span aria-hidden="true">↓</span></a>
         <p class="product-details__note">Nie sprzedajemy online. Każdy element jest tworzony ręcznie na indywidualne zamówienie. Po złożeniu formularza odezwiemy się w ciągu 24h.</p>
 
-        <div class="product-order-form" data-anim data-anim-delay="4">
-          <h3 class="product-order-form__title">Szybkie zapytanie</h3>
+        <div class="product-order-form" id="zapytanie" data-anim data-anim-delay="4">
+          <h2 class="product-order-form__title">Zapytaj o wzór Ukojenie</h2>
           <p class="product-order-form__desc">Zostaw email — odpowiemy z detalami i ceną dla tego wzoru.</p>
           <form class="form-grid" id="product-form" action="https://formspree.io/f/meerqdbn" method="POST">
             <div class="form-field"><label for="q-name">Imię</label><input type="text" id="q-name" name="name" placeholder="Anna" required></div>
@@ -432,5 +432,11 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
     el.textContent=e;
   });
 })();
+</script>
+<script>
+/* Na komputerze kursor od razu w polu; na telefonie bez klawiatury zasłaniającej formularz */
+document.querySelector('a[href="#zapytanie"]').addEventListener('click', () => {
+  if (matchMedia('(pointer: fine)').matches) setTimeout(() => document.getElementById('q-name')?.focus({ preventScroll: true }));
+});
 </script>
 </body></html>
